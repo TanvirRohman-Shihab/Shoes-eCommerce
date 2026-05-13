@@ -73,11 +73,12 @@ const Shop = () => {
           {/* Top Rated Section */}
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
             <h2 className="text-lg font-bold border-b pb-2 mb-4 text-slate-800">Top Rated</h2>
-            <div className="space-y-4">
+            <div className="flex flex-col gap-2">
               {/* Product 1 */}
            {
             topreted?.map(item=>(
-                   <div className="flex items-center gap-3 hover:scale-105 duration-300 transition hover:text-red-500">
+               <Link to={`/Shop/${item.id}`}>
+                    <div className="flex items-center gap-3 hover:scale-105 duration-300 transition hover:text-red-500">
                 <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                   <img src={item.images} alt="shoe" className="object-cover w-full h-full " />
                 </div>
@@ -87,6 +88,7 @@ const Shop = () => {
                   <p className="text-sm font-bold">{item.price}</p>
                 </div>
               </div>
+               </Link>
             ))
            }
             
