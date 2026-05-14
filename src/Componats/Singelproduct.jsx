@@ -12,7 +12,7 @@ const Singelproduct = () => {
   const [activeImage, setActiveImage] = useState(0);
   const [loaded, setLoaded] = useState(false);
 
-  // 🔥 Preload all images once product loads
+ 
   useEffect(() => {
     if (product?.images) {
       product.images.forEach((img) => {

@@ -8,9 +8,10 @@ import gsap from "gsap";
 import { useRef, useState } from "react";
 import { MdOutlineMenu } from "react-icons/md";
 import { IoCloseOutline } from "react-icons/io5";
+import { MdDelete } from "react-icons/md";
 
-const Header = ({ cart, totalPrice }) => {
-  
+const Header = ({ cart, totalPrice, remove }) => {
+
   const [isOpen, setIsOpen] = useState(false);
   const logoref = useRef();
   const container = useRef();
@@ -41,7 +42,7 @@ const Header = ({ cart, totalPrice }) => {
           "-=0.2",
         );
 
-   
+
       tl.from(".mobile-logo", { y: -30, opacity: 0 }, 0);
       tl.from(".mobile-toggle", { scale: 0, opacity: 0 }, 0.5);
     },
@@ -135,7 +136,7 @@ const Header = ({ cart, totalPrice }) => {
                     <p className="text-sm text-gray-500">Cart is empty</p>
                   ) : (
                     <>
-                      <div className="space-y-3 max-h-60 overflow-y-auto">
+                      <div className="space-y-3 max-h-60 overflow-y-auto flex flex-col items-end-between">
                         {cart.map((item, index) => (
                           <div
                             key={index}
@@ -149,11 +150,23 @@ const Header = ({ cart, totalPrice }) => {
                               <p className="text-sm font-semibold">
                                 {item.name}
                               </p>
-                              <p className="text-xs text-red-500">
-                                ${item.price}
-                              </p>
+                              <div className="flex justify-between">
+                                <p className="text-xs text-red-500">
+                                  ${item.price}
+                                </p>
+                                <p className="text-xs">Quantity: {item.quntity}</p>
+
+
+                              </div>
                             </div>
+                            <button
+                              onClick={() => remove(item.id)}
+                              className="text-lg"
+                            >
+                              <MdDelete class=" text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-colors" />
+                            </button>
                           </div>
+
                         ))}
                       </div>
 
